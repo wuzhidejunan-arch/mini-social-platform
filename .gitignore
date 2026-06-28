@@ -1,0 +1,22 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+
+# Environment / secret files
+.env
+.env.local
+
+# XAMPP / local config backups
+*.bak
+*.tmp
+
+# Logs
+*.log
+
+# Dependencies if any
+node_modules/
+vendor/

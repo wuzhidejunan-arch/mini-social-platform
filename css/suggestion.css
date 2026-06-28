@@ -1,0 +1,159 @@
+/* ===== friend page title ===== */
+h1{
+    width:100%;
+    max-width:680px;
+    margin:12px auto 26px;
+    text-align:center;
+    font-size:28px;
+    font-weight:700;
+    color:#2f2f2f;
+    position:relative;
+}
+
+/* 底線裝飾 */
+h1::after{
+    content:"";
+    display:block;
+    width:60px;
+    height:3px;
+    margin:10px auto 0;
+    border-radius:10px;
+    background:rgba(80,80,80,0.2);
+}
+
+/* ===== suggestion list ===== */
+.suggestion-list{
+    width:100%;
+    max-width:680px;
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+/* ===== suggestion item ===== */
+.suggestion-item{
+    width:100%;
+    padding:20px 22px;
+    display:grid;
+    grid-template-columns:72px minmax(0,1fr) auto;
+    grid-template-areas:
+        "avatar username action1"
+        "avatar bio      action2";
+    column-gap:18px;
+    row-gap:8px;
+    align-items:center;
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.suggestion-item:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 28px rgba(0,0,0,0.08);
+}
+
+/* avatar */
+.suggestion-item > img{
+    grid-area:avatar;
+    width:72px;
+    height:72px;
+    max-width:none;
+    border-radius:50%;
+    object-fit:cover;
+    box-shadow:0 8px 18px rgba(0,0,0,0.08);
+}
+
+/* username */
+.suggestion-item h3{
+    grid-area:username;
+    margin:0;
+    font-size:1.28rem;
+    font-weight:700;
+    color:#2a2a2a;
+    line-height:1.2;
+}
+
+/* bio */
+.suggestion-item p{
+    grid-area:bio;
+    margin:0;
+    font-size:0.94rem;
+    color:#666;
+    line-height:1.6;
+    word-break:break-word;
+}
+
+/* ===== actions ===== */
+.suggestion-item a,
+.suggestion-item button{
+    width:110px;
+    min-width:110px;
+    margin:0;
+    justify-self:end;
+    text-align:center;
+    white-space:nowrap;
+}
+
+/* Profile */
+.suggestion-item a{
+    grid-area:action1;
+}
+
+/* Add Friend */
+.suggestion-item .send-request-btn{
+    grid-area:action2;
+    background:#4a4a4a;
+    color:#fff;
+}
+
+.suggestion-item .send-request-btn:hover{
+    background:#666;
+}
+
+/* empty state */
+.suggestion-item.empty-state{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:120px;
+    text-align:center;
+}
+
+.suggestion-item.empty-state p{
+    margin:0;
+    color:#666;
+    font-size:0.98rem;
+}
+
+/* ===== responsive ===== */
+@media (max-width:768px){
+    .suggestion-item{
+        grid-template-columns:56px minmax(0,1fr);
+        grid-template-areas:
+            "avatar username"
+            "bio bio"
+            "action1 action1"
+            "action2 action2";
+        row-gap:10px;
+        padding:16px;
+    }
+
+    .suggestion-item > img{
+        width:56px;
+        height:56px;
+    }
+
+    .suggestion-item h3{
+        font-size:1.1rem;
+    }
+
+    .suggestion-item p{
+        font-size:0.9rem;
+    }
+
+    .suggestion-item a,
+    .suggestion-item button{
+        width:100%;
+        min-width:0;
+        justify-self:stretch;
+    }
+}

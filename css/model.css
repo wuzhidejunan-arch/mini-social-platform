@@ -1,0 +1,301 @@
+/* ===== reset / base ===== */
+*,
+*::before,
+*::after{
+    box-sizing:border-box;
+}
+
+html{
+    font-size:16px;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    padding:24px;
+    background:linear-gradient(180deg,#e0e0e0 0%,#bcbcbc 100%);
+    color:#2f2f2f;
+    font-family:"Segoe UI",Roboto,sans-serif;
+    line-height:1.6;
+}
+
+/* ===== typography ===== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p{
+    margin-top:0;
+}
+
+h1{
+    font-size:2rem;
+    margin-bottom:16px;
+    color:#222;
+}
+
+h2{
+    font-size:1.5rem;
+    margin-bottom:14px;
+    color:#2a2a2a;
+}
+
+h3{
+    font-size:1.15rem;
+    margin-bottom:10px;
+    color:#2f2f2f;
+}
+
+p{
+    margin-bottom:12px;
+}
+
+small{
+    color:#666;
+}
+
+/* ===== links ===== */
+a{
+    color:#333;
+    text-decoration:none;
+    transition:0.2s ease;
+}
+
+a:hover{
+    color:#111;
+    text-decoration:underline;
+}
+
+/* ===== image safety ===== */
+img{
+    display:block;
+    max-width:100%;
+    height:auto;
+    border-radius:16px;
+    object-fit:cover;
+}
+
+/* ===== form ===== */
+form{
+    margin:0;
+}
+
+label{
+    display:block;
+    margin-bottom:12px;
+    color:#333;
+    font-weight:500;
+}
+
+input,
+select,
+textarea,
+button{
+    font:inherit;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid rgba(80,80,80,0.15);
+    border-radius:14px;
+    background:rgba(255,255,255,0.72);
+    color:#2f2f2f;
+    outline:none;
+    transition:0.2s ease;
+}
+
+input:hover,
+select:hover,
+textarea:hover{
+    background:rgba(255,255,255,0.86);
+    border-color:rgba(80,80,80,0.24);
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    background:#fff;
+    border-color:#7c7c7c;
+    box-shadow:0 0 0 3px rgba(255,255,255,0.35);
+}
+
+textarea{
+    min-height:120px;
+    resize:vertical;
+}
+
+/* ===== button ===== */
+button{
+    border:none;
+    border-radius:14px;
+    padding:11px 18px;
+    background:#4f4f4f;
+    color:#fff;
+    cursor:pointer;
+    transition:0.2s ease;
+}
+
+button:hover{
+    background:#666;
+    transform:translateY(-1px);
+}
+
+button:active{
+    transform:translateY(0);
+}
+
+/* ===== nav / common spacing ===== */
+nav{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:24px;
+}
+
+/* unified back / navigation look */
+nav a,
+body > a,
+.profile-back-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:10px 16px;
+    border-radius:14px;
+    background:rgba(255,255,255,0.55);
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    color:#333;
+    text-decoration:none;
+    transition:0.2s ease;
+}
+
+nav a:hover,
+body > a:hover,
+.profile-back-btn:hover{
+    background:rgba(255,255,255,0.78);
+    color:#111;
+    text-decoration:none;
+}
+
+/* ===== common section feeling ===== */
+.signin-section,
+.register-section,
+.new-post,
+.new-message,
+.profile-section,
+.post-item,
+.comment-item,
+.friend-item,
+.request-item,
+.suggestion-item,
+.search-user-item,
+.search-post-item{
+    background:rgba(255,255,255,0.58);
+    border:1px solid rgba(255,255,255,0.35);
+    border-radius:20px;
+    box-shadow:0 10px 28px rgba(0,0,0,0.08);
+    padding:18px;
+    margin-bottom:18px;
+    backdrop-filter:blur(6px);
+    transition:0.2s ease;
+}
+
+.signin-section:hover,
+.register-section:hover,
+.new-post:hover,
+.new-message:hover,
+.profile-section:hover,
+.post-item:hover,
+.comment-item:hover,
+.friend-item:hover,
+.request-item:hover,
+.suggestion-item:hover,
+.search-user-item:hover,
+.search-post-item:hover{
+    transform:translateY(-2px);
+    box-shadow:0 14px 32px rgba(0,0,0,0.1);
+}
+
+/* ===== list spacing ===== */
+.post-list,
+.comment-list,
+.friend-list,
+.request-list,
+.suggestion-list,
+.message-list,
+.search-section{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.new-comment,
+.post-view,
+.post-edit,
+.comment-view,
+.comment-edit,
+.profile-item,
+.profile-view,
+.profile-edit{
+    margin-bottom:14px;
+}
+
+/* ===== small utility by your current names ===== */
+.post-form,
+.message-form,
+.signin-form,
+.register-form,
+.profile-edit-form,
+.post-edit-form,
+.comment-edit-form,
+.message-edit-form{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+/* search-form 不在 model 里面强制直排，交给各页面自己控制 */
+.search-form{
+    margin-bottom:24px;
+}
+
+.recipient-name,
+.search-title,
+.post-list-title{
+    margin-bottom:18px;
+}
+
+/* ===== responsive ===== */
+@media (max-width:768px){
+    body{
+        padding:16px;
+    }
+
+    h1{
+        font-size:1.7rem;
+    }
+
+    h2{
+        font-size:1.3rem;
+    }
+
+    .signin-section,
+    .register-section,
+    .new-post,
+    .new-message,
+    .profile-section,
+    .post-item,
+    .comment-item,
+    .friend-item,
+    .request-item,
+    .suggestion-item,
+    .search-user-item,
+    .search-post-item{
+        padding:14px;
+        border-radius:18px;
+    }
+}

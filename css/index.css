@@ -1,0 +1,51 @@
+/* ===== 這個是用來隱藏form的 ===== */
+.register-section{
+    display: none;
+}
+
+body{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:24px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:24px;
+}
+
+.signin-section,
+.register-section{
+    width:100%;
+    max-width:560px;
+    margin:0 auto;
+    padding:32px;
+}
+
+.signin-section h2,
+.register-section h2{
+    text-align:center;
+    margin-bottom:24px;
+}
+
+.signin-form,
+.register-form{
+    gap:18px;
+}
+
+.signin-form button,
+.register-form button{
+    width:100%;
+}
+
+.signin-btn,
+.register-btn{
+    display:flex;
+    justify-content:center;
+    margin:8px auto 0;
+    width:fit-content;
+    min-width:220px;
+}

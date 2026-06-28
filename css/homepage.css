@@ -1,0 +1,509 @@
+/* ===== 這個是用來隱藏form的 ===== */
+.post-edit{
+    display: none;
+}
+
+.comment-edit{
+    display: none;
+}
+
+.post-edit,
+.comment-edit{
+    display:none;
+}
+
+/* ===== page layout ===== */
+body{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+nav,
+.search-form,
+h1,
+body > img,
+h2,
+.new-post,
+.post-list{
+    width:100%;
+}
+
+nav{
+    max-width:820px;
+    justify-content:center;
+    margin-bottom:28px;
+}
+
+nav a:first-child{
+    background:rgba(220,80,80,0.14);
+    color:#8f2f2f;
+}
+
+nav a:first-child:hover{
+    background:rgba(220,80,80,0.22);
+    color:#7a2020;
+}
+
+h1{
+    max-width:820px;
+    text-align:center;
+    margin-bottom:16px;
+}
+
+body > img{
+    width:120px;
+    height:120px;
+    max-width:none;
+    border-radius:50%;
+    object-fit:cover;
+    margin:0 auto 28px;
+    box-shadow:0 10px 24px rgba(0,0,0,0.08);
+}
+
+h2{
+    max-width:820px;
+    text-align:center;
+    margin-bottom:16px;
+}
+
+.new-post{
+    max-width:720px;
+    margin:0 auto 40px;
+}
+
+.post-list{
+    max-width:820px;
+    margin:0 auto;
+}
+
+/* ===== search ===== */
+.search-form{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    max-width:700px;
+    margin:0 auto 32px;
+    flex-wrap:nowrap;
+}
+
+.search-form select{
+    flex:0 0 140px;
+    width:140px;
+    min-width:140px;
+    max-width:140px;
+    padding:10px 12px;
+    height:48px;
+    margin:0;
+}
+
+.search-form input{
+    flex:1 1 auto;
+    min-width:0;
+    margin:0;
+}
+
+.search-form button{
+    flex:0 0 140px;
+    width:140px;
+    margin:0;
+}
+
+/* ===== new post ===== */
+.post-form{
+    width:100%;
+    max-width:620px;
+    margin:0 auto;
+    gap:16px;
+}
+
+/* ===== post ===== */
+.post-item{
+    padding:24px;
+    margin-bottom:24px;
+}
+
+.post-view,
+.post-edit{
+    width:100%;
+}
+
+.post-view{
+    display:grid;
+    grid-template-columns:68px 1fr auto auto;
+    grid-template-areas:
+        "avatar username . ."
+        "title title title title"
+        "content content content content"
+        "image image image image"
+        "time time time time"
+        "likecount likecount likecount likecount"
+        "likebtn likebtn likebtn likebtn";
+    column-gap:14px;
+    row-gap:10px;
+    align-items:start;
+}
+
+.post-view h3,
+.post-view strong,
+.post-view p,
+.post-view small,
+.post-edit h3,
+.post-edit strong,
+.post-edit p,
+.post-edit small{
+    word-break:break-word;
+}
+
+.post-view > img:first-child{
+    grid-area:avatar;
+    width:68px;
+    height:68px;
+    max-width:none;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:0;
+    box-shadow:0 8px 18px rgba(0,0,0,0.08);
+}
+
+.post-view > img:not(:first-child),
+.post-edit img{
+    width:100%;
+    max-width:420px;
+    max-height:320px;
+    object-fit:cover;
+    margin:14px 0;
+    border-radius:18px;
+}
+
+.post-view > img:not(:first-child){
+    grid-area:image;
+    margin:4px 0 6px;
+}
+
+.post-view h3{
+    grid-area:username;
+    align-self:center;
+    font-size:1.45rem;
+    font-weight:700;
+    margin:0;
+    line-height:1.2;
+}
+
+.post-view strong{
+    grid-area:title;
+    display:block;
+    margin:0;
+    font-size:1.6rem;
+    color:#232323;
+    line-height:1.3;
+}
+
+.post-view p{
+    margin-bottom:10px;
+}
+
+.post-view p:first-of-type{
+    grid-area:content;
+    margin:0;
+}
+
+.post-view small{
+    grid-area:time;
+    display:block;
+    margin-bottom:0;
+}
+
+.post-view p:nth-of-type(2){
+    grid-area:likecount;
+    margin-bottom:0;
+}
+
+.post-view .like-btn{
+    grid-area:likebtn;
+    justify-self:start;
+    margin:6px 0 0 0;
+}
+
+/* ===== edit / delete buttons ===== */
+.post-view .post-edit-view-btn,
+.post-view .post-delete-view-btn{
+    grid-row:1;
+    justify-self:end;
+    align-self:start;
+    width:90px;
+    min-width:90px;
+    height:auto;
+    margin:0;
+}
+
+.post-view .post-edit-view-btn{
+    grid-column:3;
+}
+
+.post-view .post-delete-view-btn{
+    grid-column:4;
+    background:rgba(220,80,80,0.14);
+    color:#8f2f2f;
+}
+
+.post-view .post-delete-view-btn:hover{
+    background:rgba(220,80,80,0.22);
+    color:#7a2020;
+}
+
+.post-view button,
+.post-edit button{
+    margin:6px 8px 0 0;
+}
+
+/* ===== comments area ===== */
+.comment-list{
+    margin-top:18px;
+    padding-top:18px;
+    border-top:1px solid rgba(80,80,80,0.12);
+    gap:14px;
+}
+
+.comment-item{
+    background:rgba(255,255,255,0.88);
+    border:1px solid rgba(80,80,80,0.08);
+    border-left:4px solid rgba(80,80,80,0.16);
+    border-radius:16px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.04);
+    padding:14px;
+    margin-left:28px;
+    margin-bottom:0;
+}
+
+.comment-view,
+.comment-edit{
+    width:100%;
+    margin-bottom:0;
+}
+
+.comment-view{
+    display:grid;
+    grid-template-columns:48px 1fr auto auto;
+    column-gap:12px;
+    row-gap:8px;
+    align-items:start;
+}
+
+.comment-view > img:first-child{
+    grid-column:1;
+    grid-row:1;
+    width:48px;
+    height:48px;
+    max-width:none;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:0;
+    box-shadow:0 6px 14px rgba(0,0,0,0.06);
+}
+
+.comment-view > img:not(:first-child),
+.comment-edit img{
+    width:100%;
+    max-width:320px;
+    max-height:240px;
+    object-fit:cover;
+    margin:10px 0;
+    border-radius:14px;
+}
+
+.comment-view h3{
+    grid-column:2;
+    grid-row:1;
+    align-self:center;
+    font-size:1rem;
+    margin:0;
+}
+
+.comment-view p{
+    margin:0;
+}
+
+.comment-view p:first-of-type{
+    grid-column:1 / 5;
+    grid-row:2;
+}
+
+.comment-view > img:not(:first-child){
+    grid-column:1 / 5;
+    grid-row:3;
+}
+
+.comment-view small{
+    grid-column:1 / 5;
+    grid-row:4;
+    display:block;
+    margin:0;
+    font-size:0.92rem;
+}
+
+/* ===== comment edit / delete buttons ===== */
+.comment-view .comment-edit-view-btn,
+.comment-view .comment-delete-view-btn{
+    grid-row:1;
+    justify-self:end;
+    align-self:start;
+    width:78px;
+    min-width:78px;
+    margin:0;
+}
+
+.comment-view .comment-edit-view-btn{
+    grid-column:3;
+}
+
+.comment-view .comment-delete-view-btn{
+    grid-column:4;
+    background:rgba(220,80,80,0.14);
+    color:#8f2f2f;
+}
+
+.comment-view .comment-delete-view-btn:hover{
+    background:rgba(220,80,80,0.22);
+    color:#7a2020;
+}
+
+.comment-view button,
+.comment-edit button{
+    margin:6px 8px 0 0;
+}
+
+/* ===== image hover ===== */
+.post-view > img:not(:first-child),
+.comment-view > img:not(:first-child){
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.post-view > img:not(:first-child):hover,
+.comment-view > img:not(:first-child):hover{
+    transform:scale(1.04);
+    box-shadow:0 12px 28px rgba(0,0,0,0.12);
+}
+
+/* ===== new comment form ===== */
+.new-comment{
+    margin-top:16px;
+    padding:16px;
+    background:rgba(255,255,255,0.45);
+    border:1px dashed rgba(80,80,80,0.16);
+    border-radius:16px;
+}
+
+.comment-form{
+    gap:14px;
+}
+
+/* ===== responsive ===== */
+@media (max-width:768px){
+    nav,
+    h1,
+    h2,
+    .post-list{
+        max-width:100%;
+    }
+
+    .search-form,
+    .new-post{
+        max-width:100%;
+    }
+
+    .search-form{
+        flex-wrap:wrap;
+    }
+
+    .search-form select,
+    .search-form input,
+    .search-form button{
+        flex:1 1 100%;
+        width:100%;
+        max-width:100%;
+        min-width:0;
+    }
+
+    body > img{
+        width:96px;
+        height:96px;
+    }
+
+    .post-item{
+        padding:18px;
+    }
+
+    .post-view{
+        grid-template-columns:60px 1fr auto auto;
+        grid-template-areas:
+            "avatar username . ."
+            "title title title title"
+            "content content content content"
+            "image image image image"
+            "time time time time"
+            "likecount likecount likecount likecount"
+            "likebtn likebtn likebtn likebtn";
+        row-gap:10px;
+    }
+
+    .post-view > img:first-child{
+        width:60px;
+        height:60px;
+    }
+
+    .post-view h3{
+        font-size:1.25rem;
+    }
+
+    .post-view strong{
+        font-size:1.15rem;
+    }
+
+    .post-view .post-edit-view-btn,
+    .post-view .post-delete-view-btn{
+        width:84px;
+        min-width:84px;
+        grid-row:1;
+        justify-self:end;
+        align-self:start;
+        margin:0;
+    }
+
+    .post-view .post-edit-view-btn{
+        grid-column:3;
+    }
+
+    .post-view .post-delete-view-btn{
+        grid-column:4;
+    }
+
+    .comment-item{
+        margin-left:0;
+        padding:14px;
+    }
+
+    .comment-view{
+        grid-template-columns:42px 1fr auto auto;
+        column-gap:10px;
+        row-gap:8px;
+    }
+
+    .comment-view > img:first-child{
+        width:42px;
+        height:42px;
+    }
+
+    .comment-view .comment-edit-view-btn,
+    .comment-view .comment-delete-view-btn{
+        width:72px;
+        min-width:72px;
+    }
+
+    .post-view > img:not(:first-child),
+    .post-edit img,
+    .comment-view > img:not(:first-child),
+    .comment-edit img{
+        max-width:100%;
+    }
+}
